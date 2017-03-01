@@ -131,3 +131,6 @@ This initial version only supports rectangular apertures, but is designed such t
 8 Implement Step and repeat
 
 #References
+
+Excellon Drill Format
+[[[https://web.archive.org/web/20150903024435/http://www.excellon.com/manuals/program.htm]]]
