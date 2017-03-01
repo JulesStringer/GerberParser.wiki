@@ -13,9 +13,9 @@ A very simple application may look like this:
 
     CGerberParser parser;
     parser.Parse(pszText);
-    CGerberRenderDXF render;
-    render.Open(pszDXFOutput);
-    parser.Render(&render, 0.0);
+    CGerberRender* pRender = CGerberRender::Create(OUTPUT_DXF);
+    pRender.Open(pszDXFOutput);
+    parser.Render(pRender, 0.0);
 
 The Parse method parses the gerber into an ordered set of commands, together with supporting apertures, macros and states.
 
@@ -33,17 +33,50 @@ Several methods are provided for rendering:
 - void Render(CGerberRender* pRender, CLayer* pLayer);
 - void RenderParts(CGerberRender* pRender, CLayer* pPartsLayer, double dInflate);
 
-- deflate is a distance by which each rendered aperture is reduced. This might be used to compensate for cut thickness.
+deflate is a distance by which each rendered aperture is reduced. This might be used to compensate for cut thickness.
 
-- dInflate is a distance by which each rendered part is increased. This might be used to add a clearance around each part.
+dInflate is a distance by which each rendered part is increased. This might be used to add a clearance around each part.
 
 These methods also introduce CLayer and indirectly CPart. Gerber files can contain comments output by the generating software, these can be exploited to separate commands into layers (board outline and parts layers). Similarly comments can be used to assign commands to the parts they relate to. 
 
 ### CLayer
 This class describes layers found within the gerber.
 The constructor for CLayer is
+
     CLayer(const char* pszName, unsigned char nColourIndex, const char* pszRegex);
+
 As the parser processes comments the comment text is compared with pszRegex, when a match is found following commands are assigned to that layer.
+
+CGerberParser provides the AddLayer method to allow layers to be added. 
+
+    void AddLayer(CLayer* pLayer);
+
+CGerberRender also provides methods for layers:
+
+    void AddLayer(CLayer* pLayer);
+    CLayer* GetLayer(const char* pszName);
+    std::map<std::string, CLayer*>* GetLayers(); 
+
+The following code shows how layers for board outline and pads might be added:
+
+	CLayer* pOutline = new CLayer("Outline", 4, ".*Draw board outline.*");
+	pRender->AddLayer(pOutline);
+	CLayer* pPads = new CLayer("Pads", 3, ".*Draw Parts.*");
+	pRender->AddLayer(pPads);
+        parser.AddLayer(pOutline);
+        parser.AddLayer(pPads);
+
+The outline regex matches comments like
+
+    G04 ----------------- Draw board outline (positive)* 
+    
+and the pads regex matches
+
+    G04 ---------------- Draw Parts, Pads, Traces, Vias and Text (positive)*
+
+NOTE that each layer instance is shared between the parser and render classes.
+
+### CParts
 
 
 ## CGerberRender classes
