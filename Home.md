@@ -6,11 +6,29 @@ The original motivation for this project is to provide a means of producing DXF 
 
 ## GerberParser class
 
+This class represents a parsed gerber file. It exposes methods to parse and then render a gerber file.
+
+A very simple application may look like this:
+
+
+    // pszText the text of the gerber file code to read this is omitted.
+    const char* pszText;
+    // pszDXFfile the path of a dxf output file, code to populate this is also omitted.
+    const char* pszDXFfile;
+
+    CGerberParser parser;
+    parser.Parse(pszText);
+    CGerberRenderDXF render;
+    render.Open(pszDXFOutput);
+    parser.Render(&render, 0.0);
+
+The Parse method parses the gerber into an ordered set of commands, together with supporting apertures, macros and states.
 
 
 This initial version only supports rectangular apertures, but is designed such that including further aperture types is straightforward. 
 
-TODO
+#TODO
+
 1 Option to output polygons as LWPolyline records
 
 2 Finish coding aperature types and testing
