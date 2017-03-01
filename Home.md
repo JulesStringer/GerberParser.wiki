@@ -134,3 +134,6 @@ This initial version only supports rectangular apertures, but is designed such t
 
 Excellon Drill Format
 [[[https://web.archive.org/web/20150903024435/http://www.excellon.com/manuals/program.htm]]]
+
+Gerber format specification
+[[[https://www.ucamco.com/files/downloads/file/81/the_gerber_file_format_specification.pdf]]]
