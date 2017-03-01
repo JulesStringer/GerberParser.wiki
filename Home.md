@@ -11,12 +11,12 @@ The original motivation for this project is to provide a means of producing DXF 
 This initial version only supports rectangular apertures, but is designed such that including further aperture types is straightforward. 
 
 TODO
-1. Option to output polygons as LWPolyline records
-2. Finish coding aperature types and testing
-3. Interpolations other than straight
-4. Implement regions
-5. Implement multisegment interpolation
-6. Implement aperture blocks
-7. Implement mirror, rotate and scale
-8. Implement Step and repeat
+1 Option to output polygons as LWPolyline records
+2 Finish coding aperature types and testing
+3 Interpolations other than straight
+4 Implement regions
+5 Implement multisegment interpolation
+6 Implement aperture blocks
+7 Implement mirror, rotate and scale
+8 Implement Step and repeat
 
