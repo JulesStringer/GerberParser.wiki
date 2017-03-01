@@ -108,6 +108,21 @@ CGerberRender is the base class from which all others should be derived.
 ### Create static method
 The Create method is used to create an appropriate renderer for the required output type.
 
+# CDrillsParser
+
+This class parser Excellon drills files.
+
+Like CGerberParser it has Parse and Render methods:
+
+    void Parse(const char* pszText);
+
+    void Render(CGerberRender* pRender, CLayer* pLayer, double dMinDiameter);
+
+The render methods renders any holes above dMinDiameter using the specified layer.
+This is useful say to include mounting holes in any output, so that stencils can be secured to the board.
+
+Currently it only handles drill holes, it does not handle any routing modes.
+
 #Limitations
 
 This initial version only supports rectangular apertures, but is designed such that including further aperture types is straightforward. 
