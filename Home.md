@@ -4,7 +4,7 @@ GerberParser is a C++ library that parses Gerber files and Drill files used in P
 
 The original motivation for this project is to provide a means of producing DXF files suitable for laser cutting solder paste stencils. But the code has been written in such a way that it can be easily re-used for other similar tasks.
 
-A very simple application may look like this:
+A very simple application to output a gerber to DXF may look like this:
 
     // pszText the text of the gerber file code to read this is omitted.
     const char* pszText;
@@ -77,11 +77,38 @@ and the pads regex matches
 NOTE that each layer instance is shared between the parser and render classes.
 
 ### CParts
+This class describes parts from comments in the gerber.
+It is assumed that the comment for a part comes before commands for the part, and that it includes the part reference.
+CGerberParser exposes
 
+    void SetPartRegex(const char* pszBefore, const char* pszAfter);
+
+This method sets regex for the comment part to be ignored before the part reference and that to be ignored after.
+
+Example
+    parser.SetPartRegex(" Draw part ", "");
+
+will match comments like
+
+    G04 Draw part C1*
+
+and will extract the part reference C1
+
+Commands following such comments are assigned to that part.
 
 ## CGerberRender classes
 
-A number of rendering classes are derived from CGerberRender. Each of these renders the contents of the gerber to a specific target. 
+A number of rendering classes are derived from CGerberRender. Each of these renders the contents of the gerber to a specific target. The following have been implemented so far:
+
+- CGerberRender
+- CGerberRenderDXF
+
+CGerberRender is the base class from which all others should be derived.
+
+### Create static method
+The Create method is used to create an appropriate renderer for the required output type.
+
+#Limitations
 
 This initial version only supports rectangular apertures, but is designed such that including further aperture types is straightforward. 
 
