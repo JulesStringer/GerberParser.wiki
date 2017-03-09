@@ -129,7 +129,7 @@ This initial version only supports rectangular apertures, but is designed such t
 
 #TODO
 
-1 Option to output polygons as LWPolyline records. I have now attempted this, and LWPolyline records can be seen in InkScape, but these cannot be viewed in Lasercut, even though ones produced in InkScape are viewable.
+1 Option to output polygons as LWPolyline records. I have now attempted this, and LWPolyline records can be seen in InkScape, but these cannot be viewed in Lasercut, even though ones produced in InkScape are viewable. This has now been resolved - LaserCut requires a 0 valued Z coordinate to be written as 0.0 rather than 0.000000
 
 2 Finish coding aperature types and testing
 
